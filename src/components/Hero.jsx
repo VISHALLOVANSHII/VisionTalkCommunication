@@ -75,22 +75,23 @@ const Hero = () => {
         </div>
       </section>
 
-      {/* WHY NEED SEO SECTION */}
+      {/* WHY NEED LEAD GENERATION SECTION */}
       <section className="bg-white px-6 md:px-16 py-12">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Why Your Business Needs Digital Marketing?
+            Why Your Business Needs Lead Generation?
           </h2>
 
           <div className="w-20 h-1 bg-purple-600 mx-auto rounded-full mb-6"></div>
 
           <p className="text-gray-600 leading-relaxed">
-            In today’s competitive digital world, having a website alone is not
-            enough. You need the right digital marketing strategy to reach your
-            audience, build trust, and generate consistent growth. At VisionTalk
-            Communication, we combine Web Development, SEO, Email Marketing,
-            Display Ads, and Affiliate Marketing to help your business increase
-            visibility, attract the right customers, and maximize conversions.
+            In today’s competitive digital landscape, generating quality leads
+            is the key to business growth. Just having a website is not enough —
+            you need a powerful strategy to attract, engage, and convert the
+            right audience. At VisionTalk Communication, we use proven methods
+            like SEO, Paid Ads, Email Marketing, and Affiliate Networks to
+            deliver high-quality leads that turn into real customers and
+            revenue.
           </p>
         </div>
       </section>
@@ -117,12 +118,12 @@ const Hero = () => {
             </div>
 
             <h3 className="font-bold text-xl mb-2 text-gray-800">
-              Why SEO Matters
+              High Quality Leads
             </h3>
 
             <p className="text-gray-500 text-sm">
-              SEO helps your website appear on top of search results, increasing
-              visibility, trust, and customer engagement.
+              We generate verified, high-intent leads that are more likely to
+              convert into real customers.
             </p>
           </div>
 
@@ -144,11 +145,11 @@ const Hero = () => {
               </svg>
             </div>
 
-            <h3 className="font-bold text-xl mb-2">Better Search Ranking</h3>
+            <h3 className="font-bold text-xl mb-2">Multi-Channel Strategy</h3>
 
             <p className="text-purple-100 text-sm">
-              We optimize your website to rank higher on Google so your
-              customers can easily find your business.
+              We use SEO, Google Ads, Social Media, Email Marketing and
+              Affiliate networks to maximize lead generation.
             </p>
           </div>
 
@@ -171,12 +172,12 @@ const Hero = () => {
             </div>
 
             <h3 className="font-bold text-xl mb-2 text-gray-800">
-              Target Right Audience
+              Targeted Audience
             </h3>
 
             <p className="text-gray-500 text-sm">
-              Reach the right customers at the right time with data-driven SEO
-              and marketing strategies.
+              Reach the right audience at the right time using data-driven
+              strategies for better conversions.
             </p>
           </div>
 
@@ -199,13 +200,79 @@ const Hero = () => {
             </div>
 
             <h3 className="font-bold text-xl mb-2 text-gray-800">
-              Proven Strategy
+              Conversion Focused
             </h3>
 
             <p className="text-gray-500 text-sm">
-              Our expert team uses modern SEO techniques to deliver long-term
-              growth and measurable results.
+              We optimize campaigns to convert leads into paying customers and
+              drive measurable growth.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 md:px-16 py-14 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-10">
+            Our Services
+          </h2>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {[
+              {
+                title: "Affordable Care Act (ACA) Health Insurance",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTRCUt2TaLbdyVzGtoDToZZwcCwCFYDDI38A&s",
+              },
+              {
+                title: "Auto Insurance",
+                img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c",
+              },
+              {
+                title: "Final Expense Insurance (FE)",
+                img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
+              },
+              {
+                title: "Flight Booking & Travel",
+                img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+              },
+              {
+                title: "Home Warranty",
+                img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa",
+              },
+              {
+                title: "Social Security Disability Insurance (SSDI)",
+                img: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6",
+              },
+              {
+                title: "U-65 Health Insurance",
+                img: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="group bg-white rounded-2xl shadow-lg shadow-purple-100 overflow-hidden hover:shadow-xl transition duration-300"
+              >
+                {/* IMAGE */}
+                <div className="overflow-hidden">
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="w-full h-40 object-cover group-hover:scale-110 transition duration-500"
+                  />
+                </div>
+
+                {/* CONTENT */}
+                <div className="p-5 flex flex-col justify-between h-[150px]">
+                  <h3 className="text-lg font-semibold text-gray-800 line-clamp-2">
+                    {item.title}
+                  </h3>
+
+                  <button className="mt-4 w-fit px-4 py-2 text-sm font-medium text-white rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-indigo-600 hover:to-purple-600 transition">
+                    Read More →
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -238,12 +305,11 @@ const Hero = () => {
             <div className="w-16 h-1 bg-purple-600 rounded-full mb-6"></div>
 
             <p className="text-gray-600 text-lg leading-relaxed">
-              VisionTalk Communication is a full-service digital marketing
-              agency helping businesses grow online. We specialize in Web
-              Development, SEO, Email Marketing, Display Advertising, and
-              Affiliate Marketing — all under one roof. Our mission is to
-              deliver high-quality digital solutions that drive real results and
-              long-term success for our clients.
+              VisionTalk Communication is a performance-driven digital marketing
+              and lead generation company helping businesses scale faster. We
+              specialize in SEO, Paid Advertising, Email Marketing, Display Ads,
+              and Affiliate Marketing to deliver high-quality leads and
+              measurable business growth.
             </p>
 
             {/* TAGLINE */}
@@ -252,18 +318,13 @@ const Hero = () => {
                 🚀 VisionTalk Communication
               </h3>
               <p className="text-gray-500 text-sm mt-2">
-                We help businesses grow through Web Development, Email
-                Marketing, SEO, Display Ads & Affiliate Marketing — all under
-                one roof.
+                Driving Growth with High-Quality Leads, Smart Marketing & Real
+                Results.
               </p>
             </div>
           </div>
         </div>
       </section>
-
-      {/* OUR SERVICES SECTION */}
-
-      {/* WHAT WE DO SECTION */}
     </>
   );
 };

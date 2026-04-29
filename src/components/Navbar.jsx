@@ -31,12 +31,12 @@ const Navbar = () => {
 
         {/* DESKTOP BUTTON */}
         <div className="hidden md:block">
-          <Link
-            to="/contact"
-            className="rounded-full px-6 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-90"
+          <a
+            href="tel:+917225062177"
+            className="rounded-full px-6 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-90 flex items-center gap-2"
           >
-            Contact Now
-          </Link>
+            📞 Call Now
+          </a>
         </div>
 
         {/* MOBILE BUTTON */}
