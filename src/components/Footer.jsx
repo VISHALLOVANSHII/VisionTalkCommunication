@@ -1,5 +1,6 @@
 import React from "react";
 import logo from "/src/images/logo.png";
+import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <section className="bg-gray-900 text-white border-t border-gray-800">
@@ -15,24 +16,24 @@ const Footer = () => {
             </p>
 
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-white">
+              <Link to="#" className="text-gray-400 hover:text-white">
                 <img
                   src="https://landinggo.com/assets/img/stock/login/facebook.svg"
                   className="w-5 h-5"
                 />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white">
+              </Link>
+              <Link to="#" className="text-gray-400 hover:text-white">
                 <img
                   src="https://landinggo.com/assets/img/stock/login/twitter.svg"
                   className="w-5 h-5"
                 />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white">
+              </Link>
+              <Link to="#" className="text-gray-400 hover:text-white">
                 <img
                   src="https://landinggo.com/assets/img/stock/login/linkedin.svg"
                   className="w-5 h-5"
                 />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -41,44 +42,35 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-6">Services</h3>
             <ul className="space-y-4">
               <li>
-                <a
-                  href="/services"
-                  className="text-gray-300 hover:text-white text-sm"
-                >
+                <Link to="" className="text-gray-300 hover:text-white text-sm">
                   Web Development
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/services"
-                  className="text-gray-300 hover:text-white text-sm"
-                >
+                <Link to="" className="text-gray-300 hover:text-white text-sm">
                   Search Engine Optimization (SEO)
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/services"
+                <Link
+                  to="/services"
                   className="text-gray-300 hover:text-white text-sm"
                 >
                   Email Marketing
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/services"
+                <Link
+                  to="/services"
                   className="text-gray-300 hover:text-white text-sm"
                 >
                   Display Advertising
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/services"
-                  className="text-gray-300 hover:text-white text-sm"
-                >
+                <Link to="" className="text-gray-300 hover:text-white text-sm">
                   Affiliate Marketing
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -88,38 +80,38 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-6">Company</h3>
             <ul className="space-y-4">
               <li>
-                <a
-                  href="/about"
+                <Link
+                  to="/about"
                   className="text-gray-300 hover:text-white text-sm"
                 >
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/services"
+                <Link
+                  to="/services"
                   className="text-gray-300 hover:text-white text-sm"
                 >
                   Our Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/contact"
+                <Link
+                  to="/contact"
                   className="text-gray-300 hover:text-white text-sm"
                 >
                   Contact Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white text-sm">
+                <Link to="/" className="text-gray-300 hover:text-white text-sm">
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white text-sm">
+                <Link to="" className="text-gray-300 hover:text-white text-sm">
                   Terms & Conditions
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -141,7 +133,9 @@ const Footer = () => {
             {/* Optional Contact Info */}
             <div className="mt-4 text-sm text-gray-400">
               <p>📧 info@visiontalk.com</p>
-              <p>📞 +91 98765 43210</p>
+
+              <p>📞 +91 7225062177</p>
+              <p>📞 +91 9795798728</p>
             </div>
           </div>
         </div>
@@ -155,15 +149,12 @@ const Footer = () => {
           </p>
 
           <div className="flex space-x-6 text-sm text-gray-400 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white">
+            <Link to="" className="hover:text-white">
               Privacy Policy
-            </a>
-            <a href="#" className="hover:text-white">
+            </Link>
+            <Link to="" className="hover:text-white">
               Terms of Service
-            </a>
-            <a href="#" className="hover:text-white">
-              Cookie Policy
-            </a>
+            </Link>
           </div>
         </div>
       </div>
