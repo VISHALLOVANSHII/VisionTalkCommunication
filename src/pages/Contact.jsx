@@ -32,14 +32,16 @@ const Contact = () => {
               We are available 24/7 to help you with your queries.
             </p>
 
-            <p className="text-gray-700 text-sm mb-2">info@yourdomain.com</p>
+            <p className="text-gray-700 text-sm mb-2">
+              info@visiontalkcommunication.com
+            </p>
 
             <p className="text-gray-500 text-sm mb-2">
               Vikram Venue, Behind Sayaji Hotel, Indore (M.P.)
             </p>
 
             <p className="text-purple-600 font-semibold text-sm">
-              +91 98765 43210
+              +91 9795798728
             </p>
 
             {/* Direction Button */}

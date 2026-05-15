@@ -132,7 +132,7 @@ const Footer = () => {
 
             {/* Optional Contact Info */}
             <div className="mt-4 text-sm text-gray-400">
-              <p>📧 info@visiontalk.com</p>
+              <p>📧info@visiontalkcommunication.com</p>
 
               <p>📞 +91 7225062177</p>
               <p>📞 +91 9795798728</p>
