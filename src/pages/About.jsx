@@ -1,8 +1,13 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 const About = () => {
+  // ✅ Typewriter State
+  const fullText = "Communication";
+  const [text, setText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
   useEffect(() => {
     AOS.init({
       duration: 1000,
@@ -11,22 +16,50 @@ const About = () => {
     });
   }, []);
 
+  // ✅ Typewriter Logic (Infinite)
+  useEffect(() => {
+    let speed = isDeleting ? 50 : 100;
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        setText(fullText.substring(0, text.length + 1));
+
+        if (text === fullText) {
+          setTimeout(() => setIsDeleting(true), 1000);
+        }
+      } else {
+        setText(fullText.substring(0, text.length - 1));
+
+        if (text === "") {
+          setIsDeleting(false);
+        }
+      }
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [text, isDeleting]);
+
   return (
-    <>
+    <div className="overflow-x-hidden">
       {/* HERO */}
-      <section className="relative bg-[url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d')] bg-cover bg-center py-24 text-center">
+      <section className="relative w-full overflow-hidden bg-[url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d')] bg-cover bg-center py-24 text-center">
         <div className="absolute inset-0 bg-black/70"></div>
-        <div className="relative z-10" data-aos="fade-up">
+
+        <div className="relative z-10 px-4" data-aos="fade-up">
           <p className="text-gray-300 text-sm">Home &gt; About Us</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mt-2">
-            About VisionTalk Communication
+
+          <h1 className="text-4xl md:text-5xl font-bold text-white mt-2 leading-tight">
+            About VisionTalk <br />
+            <span className="bg-gradient-to-r from-purple-400 to-purple-700 bg-clip-text text-transparent border-r-4 border-purple-500 pr-2 animate-pulse">
+              {text}
+            </span>
           </h1>
         </div>
       </section>
 
       {/* SECTION 1 */}
-      <section className="py-16 px-4 md:px-10 bg-white">
-        <div className="grid md:grid-cols-2 gap-10 items-center">
+      <section className="py-16 px-4 bg-white">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
           {/* TEXT */}
           <div data-aos="fade-right">
             <span className="bg-purple-100 text-purple-600 px-3 py-1 text-sm rounded">
@@ -51,10 +84,10 @@ const About = () => {
           </div>
 
           {/* IMAGE */}
-          <div className="relative" data-aos="zoom-in">
+          <div data-aos="zoom-in">
             <img
               src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
-              className="rounded-xl"
+              className="rounded-xl w-full max-w-full"
               alt="Team Work"
             />
           </div>
@@ -62,43 +95,48 @@ const About = () => {
       </section>
 
       {/* VALUES */}
-      <section className="py-20 bg-purple-50 text-center px-4 md:px-10">
-        <span className="bg-purple-200 text-purple-700 px-3 py-1 text-sm rounded">
-          Our Strength
-        </span>
+      <section className="py-20 bg-purple-50 text-center px-4">
+        <div className="max-w-7xl mx-auto">
+          <span className="bg-purple-200 text-purple-700 px-3 py-1 text-sm rounded">
+            Our Strength
+          </span>
 
-        <h2 className="text-3xl md:text-4xl font-bold mt-4" data-aos="fade-up">
-          Why Clients Choose Us
-        </h2>
+          <h2
+            className="text-3xl md:text-4xl font-bold mt-4"
+            data-aos="fade-up"
+          >
+            Why Clients Choose Us
+          </h2>
 
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {[
-            "Lead Generation Experts",
-            "Result-Driven Strategy",
-            "Trusted by Clients",
-          ].map((title, i) => (
-            <div
-              key={i}
-              data-aos="fade-up"
-              data-aos-delay={i * 150}
-              className={`p-6 rounded-xl ${
-                i === 1
-                  ? "bg-purple-600 text-white shadow-lg"
-                  : "bg-white text-gray-700 shadow-md"
-              }`}
-            >
-              <h3 className="font-bold text-lg">{title}</h3>
-              <p className="text-sm mt-2">
-                We deliver measurable results with strong digital strategies.
-              </p>
-            </div>
-          ))}
+          <div className="grid md:grid-cols-3 gap-6 mt-10">
+            {[
+              "Lead Generation Experts",
+              "Result-Driven Strategy",
+              "Trusted by Clients",
+            ].map((title, i) => (
+              <div
+                key={i}
+                data-aos="fade-up"
+                data-aos-delay={i * 150}
+                className={`p-6 rounded-xl ${
+                  i === 1
+                    ? "bg-purple-600 text-white shadow-lg"
+                    : "bg-white text-gray-700 shadow-md"
+                }`}
+              >
+                <h3 className="font-bold text-lg">{title}</h3>
+                <p className="text-sm mt-2">
+                  We deliver measurable results with strong digital strategies.
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* MISSION */}
-      <section className="py-16 px-4 md:px-10 bg-white">
-        <div className="grid md:grid-cols-2 gap-10 items-center">
+      <section className="py-16 px-4 bg-white">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
           <div data-aos="fade-right">
             <span className="bg-purple-100 text-purple-600 px-3 py-1 text-sm rounded">
               Our Mission
@@ -124,12 +162,12 @@ const About = () => {
       </section>
 
       {/* VISION */}
-      <section className="py-16 px-4 md:px-10 bg-purple-50">
-        <div className="grid md:grid-cols-2 gap-10 items-center">
+      <section className="py-16 px-4 bg-purple-50">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
           <img
             data-aos="zoom-in"
             src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df"
-            className="rounded-xl"
+            className="rounded-xl w-full max-w-full"
             alt="Vision"
           />
 
@@ -148,7 +186,7 @@ const About = () => {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

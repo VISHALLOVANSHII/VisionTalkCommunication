@@ -1,16 +1,20 @@
 import React, { useState } from "react";
-import logo from "/src/images/logo.png";
+import logo from "../images/logo.png";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed w-full top-0 z-50 bg-black backdrop-blur-lg px-6 md:px-10">
-      <div className="flex items-center justify-between h-20 relative">
+    <nav className="fixed w-full top-0 z-50 bg-black/90 backdrop-blur-lg px-6 md:px-10">
+      <div className="flex items-center justify-between h-16 md:h-20 relative">
         {/* LOGO */}
         <Link to="/" className="flex items-center">
-          <img className="w-40 md:w-52" src={logo} alt="logo" />
+          <img
+            className="h-15 sm:h-12 md:h-15 lg:h-14 md:w-15 lg:w-14 w-auto object-contain"
+            src={logo}
+            alt="logo"
+          />
         </Link>
 
         {/* DESKTOP MENU */}
@@ -39,7 +43,7 @@ const Navbar = () => {
           </a>
         </div>
 
-        {/* MOBILE BUTTON */}
+        {/* MOBILE MENU BUTTON */}
         <div className="md:hidden">
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -84,6 +88,14 @@ const Navbar = () => {
           >
             Contact
           </Link>
+
+          {/* MOBILE CALL BUTTON */}
+          <a
+            href="tel:+917225062177"
+            className="block text-center mt-4 rounded-full px-6 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white"
+          >
+            📞 Call Now
+          </a>
         </div>
       )}
     </nav>

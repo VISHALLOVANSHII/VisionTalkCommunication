@@ -52,30 +52,26 @@ const Services = () => {
   ];
 
   return (
-    <div className="bg-white font-sans antialiased">
+    <div className="bg-white font-sans antialiased overflow-x-hidden">
       {/* HERO */}
-      <section className="relative bg-[url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d')] bg-cover bg-center py-24 text-center">
+      <section className="relative bg-[url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d')] bg-cover bg-center py-16 md:py-24 text-center px-4">
         <div className="absolute inset-0 bg-black/70"></div>
-        <div className="relative z-10" data-aos="fade-up">
+
+        <div className="relative z-10 max-w-4xl mx-auto">
           <p className="text-gray-300 text-sm">Home &gt; Our Services</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mt-2">
+          <h1 className="text-3xl md:text-5xl font-bold text-white mt-2">
             Our Services
           </h1>
         </div>
       </section>
 
       {/* STATS */}
-      <section className="bg-purple-600 py-12 px-4">
-        <div className="container mx-auto">
+      <section className="bg-gradient-to-r from-purple-600 to-purple-800 py-10 px-4">
+        <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {benefits.map((item, idx) => (
-              <div
-                key={idx}
-                className="text-white"
-                data-aos="fade-up"
-                data-aos-delay={idx * 100}
-              >
-                <div className="text-3xl md:text-4xl font-bold">
+              <div key={idx} className="text-white">
+                <div className="text-2xl md:text-4xl font-bold">
                   {item.stat}
                 </div>
                 <div className="text-purple-200 text-sm mt-1">{item.label}</div>
@@ -86,19 +82,19 @@ const Services = () => {
       </section>
 
       {/* WHY */}
-      <section className="py-16 md:py-20 px-4 bg-white">
-        <div
-          className="container mx-auto max-w-4xl text-center"
-          data-aos="fade-up"
-        >
+      <section className="py-12 md:py-20 px-4 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
           <div className="inline-block px-4 py-1.5 bg-purple-100 rounded-full text-purple-700 text-sm font-semibold mb-4">
             Why Choose Us
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+
+          <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
             Why Your Business Needs These Services?
           </h2>
+
           <div className="w-20 h-1 bg-purple-600 mx-auto rounded-full mb-8"></div>
-          <p className="text-gray-600 text-lg leading-relaxed">
+
+          <p className="text-gray-600 text-base md:text-lg leading-relaxed">
             We combine web development, SEO, email marketing, display ads and
             affiliate strategies to build a complete growth system that
             generates leads and revenue.
@@ -107,20 +103,18 @@ const Services = () => {
       </section>
 
       {/* SERVICES */}
-      <section className="py-16 md:py-20 px-4 bg-purple-50/30">
-        <div className="container mx-auto">
-          <div className="text-center mb-12" data-aos="fade-up">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+      <section className="py-12 md:py-20 px-4 bg-purple-50/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-3">
               What Service We Offer
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {services.map((service, idx) => (
               <motion.div
                 key={idx}
-                data-aos="fade-up"
-                data-aos-delay={idx * 100}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -129,12 +123,15 @@ const Services = () => {
                 <div className="text-4xl mb-4 group-hover:scale-110 transition">
                   {service.icon}
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-3">
+
+                <h3 className="text-lg md:text-xl font-bold text-gray-800 mb-3">
                   {service.title}
                 </h3>
+
                 <p className="text-gray-500 text-sm mb-4">
                   {service.description}
                 </p>
+
                 <div className="flex flex-wrap gap-2">
                   {service.features.map((f, i) => (
                     <span
@@ -152,21 +149,22 @@ const Services = () => {
       </section>
 
       {/* ABOUT */}
-      <section className="py-16 md:py-20 px-4 bg-white">
-        <div className="container mx-auto max-w-5xl">
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            <div className="md:w-1/2" data-aos="zoom-in">
+      <section className="py-12 md:py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-10">
+            <div className="md:w-1/2">
               <img
                 src="https://accelario.com/wp-content/themes/accelario/assets/img/bg-expert.png"
-                className="rounded-2xl shadow-xl"
+                className="rounded-2xl shadow-xl w-full h-auto"
                 alt="about"
               />
             </div>
 
-            <div className="md:w-1/2" data-aos="fade-left">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <div className="md:w-1/2 text-center md:text-left">
+              <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
                 We Are The Best Digital Marketing Partner
               </h2>
+
               <p className="text-gray-600">
                 We help businesses generate leads, increase conversions, and
                 scale using smart digital strategies.
@@ -177,14 +175,12 @@ const Services = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-4 bg-gradient-to-r from-purple-600 to-purple-800 text-center text-white">
-        <h2 className="text-3xl font-bold mb-4" data-aos="fade-up">
+      <section className="py-14 px-4 bg-gradient-to-r from-purple-600 to-purple-800 text-center text-white">
+        <h2 className="text-2xl md:text-3xl font-bold mb-4">
           Ready to Grow Your Business?
         </h2>
-        <button
-          data-aos="zoom-in"
-          className="bg-white text-purple-700 px-8 py-3 rounded-xl font-bold hover:scale-105 transition"
-        >
+
+        <button className="bg-white text-purple-700 px-6 py-3 rounded-xl font-bold hover:scale-105 transition">
           Get Free Consultation →
         </button>
       </section>

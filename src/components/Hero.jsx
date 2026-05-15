@@ -1,9 +1,39 @@
-import React from "react";
 import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
 
 const data = ["AI Automation", "Web Dev", "Marketing", "SEO"];
 
 const Hero = () => {
+  const words = ["Communication"]; // future me multiple bhi daal sakte ho
+  const [text, setText] = useState("");
+  const [wordIndex, setWordIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = words[wordIndex];
+    let speed = isDeleting ? 50 : 100;
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        // Typing
+        setText(currentWord.substring(0, text.length + 1));
+
+        if (text === currentWord) {
+          setTimeout(() => setIsDeleting(true), 1000); // pause after typing
+        }
+      } else {
+        // Deleting
+        setText(currentWord.substring(0, text.length - 1));
+
+        if (text === "") {
+          setIsDeleting(false);
+          setWordIndex((prev) => (prev + 1) % words.length);
+        }
+      }
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [text, isDeleting, wordIndex, words]);
   return (
     <>
       {/* HERO SECTION - Purple Theme */}
@@ -22,8 +52,8 @@ const Hero = () => {
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
               VisionTalk <br />
-              <span className="bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent">
-                Communication
+              <span className="bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent border-r-4 border-purple-700 pr-2 animate-pulse">
+                {text}
               </span>
             </h1>
             <p className="text-gray-600 text-lg md:text-xl mt-6 max-w-lg leading-relaxed">
@@ -211,13 +241,31 @@ const Hero = () => {
         </div>
       </section>
 
-      <section className="px-6 md:px-16 py-14 bg-gray-50">
+      <section className="relative px-6 md:px-16 py-20 bg-gradient-to-b from-white via-gray-50 to-gray-100 overflow-hidden">
+        {/* BG BLUR */}
+        <div className="absolute top-10 left-10 w-40 h-40 bg-purple-300/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 right-10 w-52 h-52 bg-indigo-300/20 rounded-full blur-3xl"></div>
+
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-10">
+          {/* HEADING */}
+          <h2
+            data-aos="fade-up"
+            className="text-3xl md:text-5xl font-extrabold text-center bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent mb-4"
+          >
             Our Services
           </h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <p
+            data-aos="fade-up"
+            data-aos-delay="200"
+            className="text-center text-gray-600 mb-12 max-w-2xl mx-auto"
+          >
+            Discover our wide range of professional services designed to
+            simplify your life and secure your future.
+          </p>
+
+          {/* GRID */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
             {[
               {
                 title: "Affordable Care Act (ACA) Health Insurance",
@@ -250,27 +298,36 @@ const Hero = () => {
             ].map((item, i) => (
               <div
                 key={i}
-                className="group bg-white rounded-2xl shadow-lg shadow-purple-100 overflow-hidden hover:shadow-xl transition duration-300"
+                data-aos="fade-up"
+                data-aos-delay={i * 120}
+                className="group relative bg-white/70 backdrop-blur-xl rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500"
               >
                 {/* IMAGE */}
-                <div className="overflow-hidden">
+                <div className="relative overflow-hidden">
                   <img
                     src={item.img}
                     alt={item.title}
-                    className="w-full h-40 object-cover group-hover:scale-110 transition duration-500"
+                    className="w-full h-44 object-cover group-hover:scale-110 transition duration-700"
                   />
+
+                  {/* OVERLAY */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
                 </div>
 
                 {/* CONTENT */}
-                <div className="p-5 flex flex-col justify-between h-[150px]">
-                  <h3 className="text-lg font-semibold text-gray-800 line-clamp-2">
+                <div className="absolute bottom-0 p-5 text-white w-full">
+                  <h3 className="text-lg font-semibold leading-snug">
                     {item.title}
                   </h3>
 
-                  <button className="mt-4 w-fit px-4 py-2 text-sm font-medium text-white rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-indigo-600 hover:to-purple-600 transition">
-                    Read More →
+                  {/* BUTTON */}
+                  <button className="mt-3 flex items-center gap-2 text-sm font-medium opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                    Explore →
                   </button>
                 </div>
+
+                {/* BORDER GLOW */}
+                <div className="absolute inset-0 border border-transparent group-hover:border-purple-400/40 rounded-2xl transition"></div>
               </div>
             ))}
           </div>
